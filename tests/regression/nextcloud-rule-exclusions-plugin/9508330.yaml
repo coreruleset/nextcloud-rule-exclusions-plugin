@@ -203,6 +203,7 @@ tests:
           dest_addr: 127.0.0.1
           headers:
             x-requested-with: XMLHttpRequest, XMLHttpRequest
+            # yamllint disable-line rule:truthy
             x-nc-caldav-webcal-caching: On
             sec-ch-ua-mobile: ?0
             depth: 0
@@ -225,7 +226,7 @@ tests:
             host: cloud.example.com
           port: 80
           method: PUT
-          uri:  /remote.php/dav/calendars/esadc/personal-1/id-1-2-3-4
+          uri: /remote.php/dav/calendars/esadc/personal-1/id-1-2-3-4
           data: |-
             BEGIN:VCALENDAR
             CALSCALE:GREGORIAN
