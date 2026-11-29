@@ -1,7 +1,7 @@
 ---
 meta:
   author: "Esad Cetiner"
-  description: "Nextcloud Rule Exclusions Plugin: Calendar"
+  description: "Nextcloud Rule Exclusions Plugin: Creating/editing Calendar events"
 rule_id: 9508330
 tests:
   - test_id: 1
