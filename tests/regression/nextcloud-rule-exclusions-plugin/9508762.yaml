@@ -14,6 +14,7 @@ tests:
             sec-fetch-site: none
             sec-ch-ua-mobile: ?0
             origin: https://cloud.example.com
+            # Token was actually sent empty
             requesttoken:
             sec-ch-ua-platform: "Windows"
             x-requested-with: XMLHttpRequest
