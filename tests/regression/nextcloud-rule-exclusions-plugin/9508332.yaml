@@ -1,0 +1,45 @@
+---
+meta:
+  author: "Esad Cetiner"
+  description: "Nextcloud Rule Exclusions Plugin: Importing an Calendar"
+rule_id: 9508332
+tests:
+  - test_id: 1
+    stages:
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+            sec-gpc: 1
+            sec-fetch-site: same-origin
+            content-type: application/json
+            x-requested-with: XMLHttpRequest
+            sec-ch-ua-mobile: ?0
+            origin: https://cloud.example.com
+            accept: application/x-ndjson
+            sec-ch-ua: '"Chromium";v="158", "Not.A/Brand";v="24", "Brave";v="158"'
+            requesttoken: 09OyCjG2zjMJxdVYhIcGFcgFWs9Yf4rrFfgVpYDNW7g=:vbn3T0vXgFtBrrxrsrZqYoBsM6w0MMyTOq5C6vKVCNw=
+            sec-ch-ua-platform: "Windows"
+            ocs-apirequest: true
+            priority: u=1, i
+            sec-fetch-mode: cors
+            sec-fetch-dest: empty
+            accept-encoding: gzip, deflate, br, zstd
+            accept-language: en-AU,en-US;q=0.9,en;q=0.8
+            host: cloud.example.com
+          port: 80
+          method: POST
+          uri: /ocs/v2.php/calendar/import
+          data: '{"transaction":"1795927286094-ogm2dct","target":"personal-1","options":{"format":"ical","validation":1,"errors":0,"supersede":false},"data":"BEGIN:VCALENDAR\r\nPRODID:-//github.com/ical-org/ical.net//NONSGML ical.net 5.2.4//EN\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTEND:20261211T120000\r\nDTSTAMP:20261129T044046Z\r\nDTSTART:20261211T114500\r\nLOCATION: removed \r\nSEQUENCE:0\r\nSUMMARY:removed Appointment\r\nUID:5544df4a-580d-4e4e-a68b-b750609bc2cd\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}'
+          version: HTTP/1.1 # Orignal request was HTTP/2.0
+        output:
+          log:
+            no_expect_ids:
+              - 920272
+              - 920273
+              - 921120
+              - 932200
+              - 942430
+              - 942431
+              - 942432
+              - 942460

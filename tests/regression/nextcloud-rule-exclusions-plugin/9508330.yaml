@@ -1,7 +1,7 @@
 ---
 meta:
   author: "Esad Cetiner"
-  description: "Nextcloud Rule Exclusions Plugin"
+  description: "Nextcloud Rule Exclusions Plugin: Creating/editing Calendar events"
 rule_id: 9508330
 tests:
   - test_id: 1
@@ -59,6 +59,8 @@ tests:
               - 911100
               - 920272
               - 920273
+              - 920420
+              - 920530
               - 932236
               - 942430
               - 942431
@@ -84,6 +86,8 @@ tests:
               - 911100
               - 920272
               - 920273
+              - 920420
+              - 920530
               - 932236
               - 942430
               - 942431
@@ -148,6 +152,8 @@ tests:
               - 911100
               - 920272
               - 920273
+              - 920420
+              - 920530
               - 932236
               - 942430
               - 942431
@@ -183,6 +189,130 @@ tests:
               - 911100
               - 920272
               - 920273
+              - 920420
+              - 920530
+              - 932236
+              - 942430
+              - 942431
+              - 942432
+              - 942440
+  - test_id: 5
+    desc: Editing an imported calendar event
+    stages:
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            x-requested-with: XMLHttpRequest, XMLHttpRequest
+            # yamllint disable-line rule:truthy
+            x-nc-caldav-webcal-caching: On
+            sec-ch-ua-mobile: ?0
+            depth: 0
+            origin: https://cloud.example.com
+            user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+            sec-gpc: 1
+            sec-fetch-site: same-origin
+            if-match: "329c26407653bd6038cbdf0e9d28a699"
+            sec-ch-ua: '"Chromium";v="158", "Not.A/Brand";v="24", "Brave";v="158"'
+            requesttoken: v7GRem+KLlwgg3C9l+zMJU+pxXxByeiNMRjB1bHxiaQ=:0dvUPxXrYDRo6BmOod2gUgfArB8thq71Hk6WmsOp2sA=
+            sec-ch-ua-platform: "Windows"
+            cache-control: max-age=0
+            accept: application/json, text/plain, */*
+            priority: u=1, i
+            content-type: text/calendar; charset=UTF-8; component=vevent; charset=UTF-8
+            sec-fetch-mode: cors
+            sec-fetch-dest: empty
+            accept-encoding: gzip, deflate, br, zstd
+            accept-language: en-AU,en-US;q=0.9,en;q=0.8
+            host: cloud.example.com
+          port: 80
+          method: PUT
+          uri: /remote.php/dav/calendars/esadc/personal-1/id-1-2-3-4
+          data: |-
+            BEGIN:VCALENDAR
+            CALSCALE:GREGORIAN
+            VERSION:2.0
+            PRODID:-//Sabre//Sabre VObject 4.5.6//EN
+            BEGIN:VEVENT
+            DTEND;TZID=Australia/Melbourne:20261211T120000
+            DTSTAMP:20261129T044757Z
+            DTSTART;TZID=Australia/Melbourne:20261211T114500
+            LOCATION: removed
+            SEQUENCE:1
+            SUMMARY: removed Appointment
+            UID:5544df4a-580d-4e4e-a68b-b750609bc2cd
+            LAST-MODIFIED:20261129T044757Z
+            END:VEVENT
+            BEGIN:VTIMEZONE
+            TZID:Australia/Melbourne
+            BEGIN:STANDARD
+            TZNAME:AEST
+            TZOFFSETFROM:+1100
+            TZOFFSETTO:+1000
+            DTSTART:19700405T030000
+            RRULE:FREQ=YEARLY;BYMONTH=4;BYDAY=1SU
+            END:STANDARD
+            BEGIN:DAYLIGHT
+            TZNAME:AEDT
+            TZOFFSETFROM:+1000
+            TZOFFSETTO:+1100
+            DTSTART:19701004T020000
+            RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=1SU
+            END:DAYLIGHT
+            END:VTIMEZONE
+            END:VCALENDAR
+          version: HTTP/1.1 # Original request was HTTP/2.0
+        output:
+          log:
+            no_expect_ids:
+              - 911100
+              - 920272
+              - 920273
+              - 920420
+              - 920530
+              - 932236
+              - 942430
+              - 942431
+              - 942432
+              - 942440
+  - test_id: 6
+    desc: Editing task notes
+    stages:
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            Host: localhost
+            User-Agent: OWASP CRS test agent
+            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+            Content-Type: text/calendar; charset=UTF-8; component=vtodo; charset=UTF-8
+          port: 80
+          method: PUT
+          uri: /remote.php/dav/calendars/esadc/test/0123-456-789-ABC-DEF.ics
+          data: |-
+            BEGIN:VCALENDAR
+            VERSION:2.0
+            PRODID:+//IDN bitfire.at//ical4android (org.tasks)
+            BEGIN:VTODO
+            DTSTAMP:20241220T140431Z
+            UID:abc-def-123-456-7890
+            SEQUENCE:1
+            CREATED:20241217T140720Z
+            LAST-MODIFIED:20241220T140431Z
+            SUMMARY:test
+            PRIORITY:7
+            STATUS:IN-PROCESS
+            PERCENT-COMPLETE:42
+            DESCRIPTION:Test
+            END:VTODO
+            END:VCALENDAR
+          version: HTTP/1.1
+        output:
+          log:
+            no_expect_ids:
+              - 911100
+              - 920272
+              - 920273
+              - 920420
+              - 920530
               - 932236
               - 942430
               - 942431
