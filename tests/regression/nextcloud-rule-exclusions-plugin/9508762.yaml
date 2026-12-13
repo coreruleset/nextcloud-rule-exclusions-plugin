@@ -1,0 +1,42 @@
+---
+meta:
+  author: "Esad Cetiner"
+  description: "Nextcloud Talk: Reacting to a message with an emoji"
+rule_id: 9508762
+tests:
+  - test_id: 1
+    stages:
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            user-agent: Mozilla/5.0 (Windows) Nextcloud-Talk v2.3.5
+            x-nextcloud-talk-session-tab-id: hzsijsOU9N9mMYMdigDvnL6l3u0VUsSzRig9mDdTqmaWwK6xcKEqzOBBo6vRjoA0
+            sec-fetch-site: none
+            sec-ch-ua-mobile: ?0
+            origin: https://cloud.example.com
+            # Token was actually sent empty
+            requesttoken:
+            sec-ch-ua-platform: "Windows"
+            x-requested-with: XMLHttpRequest
+            authorization: Basic removed==
+            content-type: application/json
+            sec-ch-ua: '"Not?A_Brand";v="24", "Chromium";v="152"'
+            accept: application/json, text/plain, */*
+            priority: u=4, i
+            sec-fetch-mode: no-cors
+            sec-fetch-dest: empty
+            accept-encoding: gzip, deflate, br, zstd
+            accept-language: en-US
+            ocs-apirequest: true
+            host: cloud.example.com
+          port: 80
+          method: POST
+          uri: /ocs/v2.php/apps/spreed/api/v1/reaction/room-token/5053
+          data: '{"reaction":"👍"}'
+          version: HTTP/1.1 # Original request was HTTP/2.0
+        output:
+          log:
+            no_expect_ids:
+              - 920272
+              - 920273
+              - 942460
